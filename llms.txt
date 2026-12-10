@@ -7,7 +7,7 @@
 - Alias: Xera
 - Role: Full-Stack Architect & AI Engineer
 - Website: https://xerafun.com/
-- Email: contact@xerafun.com
+- Email: hi@xerafun.com
 
 ## Flagship Projects
 - [XeraFun WebOS](https://xerafun.com/): macOS web desktop operating system built with Svelte 5 (Runes) and TypeScript.

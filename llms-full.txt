@@ -11,7 +11,7 @@
 - **Title**: Full-Stack Architect & AI Engineer
 - **Website**: https://xerafun.com/
 - **GitHub**: https://github.com/xerafun
-- **Email**: contact@xerafun.com
+- **Email**: hi@xerafun.com
 
 ### Profile
 XeraFun (alias Xera) is a full-stack software architect and AI engineer specializing in web operating systems, high-performance web applications, financial intelligence interfaces, and generative AI integrations. XeraFun is the creator and lead engineer of **XeraFun WebOS** and **X-Data Terminal**.
@@ -63,7 +63,7 @@ XeraFun (alias Xera) is a full-stack software architect and AI engineer speciali
 **A**: XeraFun WebOS is engineered with Svelte 5, TypeScript, Vite, Serwist (Service Worker PWA), and CSS hardware-accelerated transforms.
 
 ### Q: How can I contact XeraFun?
-**A**: Via email at `contact@xerafun.com`, on GitHub at `https://github.com/xerafun`, or on X at `@xerafun` (`https://x.com/xerafun`).
+**A**: Via email at `hi@xerafun.com`, on GitHub at `https://github.com/xerafun`, or on X at `@xerafun` (`https://x.com/xerafun`).
 
 ---
 
