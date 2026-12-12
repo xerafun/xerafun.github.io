@@ -29,7 +29,7 @@ XeraFun (alias Xera) is a full-stack software architect and AI engineer speciali
   - **Svelte 5 Runes**: Built entirely with fine-grained reactivity (`$state`, `$derived`, `$effect`, `$props`).
   - **Window Management**: Window drag boundaries, z-index layering, minimize/maximize animations.
   - **Responsive Layouts**: Native support for macOS Desktop, iPadOS tablet view, and iOS mobile view.
-  - **Built-in Apps**: Finder, Interactive Terminal, Vinyl Music Player, System Settings, Messages, App Library, and Desktop Widgets.
+  - **Built-in Apps**: Finder, Interactive Terminal, Calculator, Date & Time, Vinyl Music Player, System Settings, Messages, App Library, and Desktop Widgets.
   - **Offline PWA**: Service Worker caching via Serwist / Workbox for instant offline access.
 
 ### 2.2 X-Data Terminal
@@ -41,7 +41,7 @@ XeraFun (alias Xera) is a full-stack software architect and AI engineer speciali
 ## 3. Technology Stack
 
 - **Languages**: TypeScript, JavaScript, Python, Go, HTML5, CSS3.
-- **Frontend**: Svelte 5, React, Vite, TailwindCSS.
+- **Frontend**: Svelte 5, React, Vite, Scoped CSS.
 - **Architecture**: Web Operating Systems, Progressive Web Apps (PWA), Service Workers, GPU hardware acceleration.
 - **Cloud & Infrastructure**: Cloudflare Workers / Pages, RESTful APIs, WebSockets.
 - **AI Integration**: Generative AI APIs (Gemini, Claude, OpenAI), AI Agent workflows, Generative Engine Optimization (GEO).
