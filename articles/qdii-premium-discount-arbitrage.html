@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>场外 QDII 基金折溢价估算、限购状态与持仓穿透原理 | XeraFun</title>
+	<meta name="description" content="解析场外 A 类 QDII 基金的净值 T+1/T+2 延迟特性、盘中实时估值校准、限购状态抓取与前十大重仓穿透方法。" />
+	<link rel="canonical" href="https://xerafun.com/articles/qdii-premium-discount-arbitrage.html" />
+	<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+	<style>
+		:root { --bg:#f5f5f7; --surface:#ffffff; --text:#1d1d1f; --muted:#6e6e73; --border:rgba(0,0,0,0.08); --accent:#0066cc; --code-bg:rgba(0,0,0,0.05); }
+		@media (prefers-color-scheme: dark) { :root { --bg:#111114; --surface:#1c1c20; --text:#f5f5f7; --muted:#a1a1a6; --border:rgba(255,255,255,0.1); --accent:#4da3ff; --code-bg:rgba(255,255,255,0.08); } }
+		* { box-sizing: border-box; }
+		body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; line-height:1.8; }
+		header { border-bottom:1px solid var(--border); background:var(--surface); }
+		.nav { max-width:880px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+		.brand { font-weight:700; font-size:17px; color:var(--text); text-decoration:none; }
+		.nav-links { display:flex; flex-wrap:wrap; gap:16px; font-size:14px; }
+		.nav-links a { color:var(--muted); text-decoration:none; }
+		.nav-links a:hover { color:var(--text); }
+		main { max-width:880px; margin:32px auto; padding:0 20px; }
+		.card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px 28px; }
+		h1 { margin:0 0 10px; font-size:26px; line-height:1.35; letter-spacing:-0.02em; }
+		.meta { color:var(--muted); font-size:13px; margin-bottom:24px; }
+		h2 { font-size:18px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+		p, li { font-size:15px; }
+		code { background:var(--code-bg); padding:2px 6px; border-radius:5px; font-size:13px; }
+		a { color:var(--accent); }
+		ul { padding-left:20px; }
+		li { margin-bottom:8px; }
+		.back { margin-top:28px; padding-top:18px; border-top:1px solid var(--border); font-size:14px; }
+		footer { max-width:880px; margin:28px auto 48px; padding:0 20px; text-align:center; font-size:13px; color:var(--muted); }
+		footer a { color:var(--muted); text-decoration:none; margin:0 8px; }
+	</style>
+</head>
+<body>
+	<header>
+		<nav class="nav">
+			<a href="/" class="brand">XeraFun</a>
+			<div class="nav-links">
+				<a href="/">WebOS 桌面</a>
+				<a href="/articles/">技术专栏</a>
+				<a href="/about.html">关于</a>
+				<a href="/privacy.html">隐私政策</a>
+				<a href="https://data.xerafun.com/" target="_blank" rel="noopener noreferrer">X-Data 终端</a>
+			</div>
+		</nav>
+	</header>
+	<main>
+		<article class="card">
+			<h1>场外 QDII 基金折溢价估算、限购状态与持仓穿透原理</h1>
+			<div class="meta">分类：跨境基金 · 发布于 2026-12-08 · 关联模块：<a href="https://data.xerafun.com/?tab=qdii" target="_blank" rel="noopener noreferrer">X-Data QDII</a></div>
+
+			<p>国内投资者通过场外 A 类 QDII 基金配置海外市场（纳斯达克、标普 500 及全球主动型科技基金）时，最常遇到三个痛点：<strong>净值更新慢（T+1 甚至 T+2）</strong>、<strong>外汇额度导致的单日限购/暂停</strong>，以及<strong>不知道基金底层究竟重仓了哪些股票与地区</strong>。</p>
+
+			<h2>1. 为什么不能只看昨日官方净值</h2>
+			<p>由于跨时区交易以及外管局额度审批节奏，QDII 基金每日公布的官方净值往往落后于美股最近一个交易日的真实收盘表现。如果美股隔夜大涨或大跌 3%，而场外份额依然按前一日净值展示，投资者就很难判断当日申赎的真实成本。</p>
+			<p>X-Data 的 QDII 模块按三类口径分别处理：</p>
+			<ul>
+				<li><strong>纳斯达克 / 标普指数基金</strong>：结合底层跟踪指数隔夜涨跌幅、汇率中间价变动与仓位比例，估算参考实时净值；</li>
+				<li><strong>主动型 QDII 基金</strong>：读取最新季报披露的前十大重仓股与地区权重（美股、港股、A 股、日韩/台股、现金与债券），结合实时盘面加权估算。</li>
+			</ul>
+
+			<h2>2. 申购限额与“放开 / 暂停”状态校对</h2>
+			<p>在实际运维中我们发现，部分第三方汇总接口对“暂停申购”与“大额限购（如单日限 100 元、500 元、1000 元）”的标记存在延迟或误判。系统在抓取主列表后，会进一步核对单只基金的实时申赎状态公告字段，区分「放开」、「限 X 元」与「暂停」，避免误导场外申购判断。</p>
+
+			<h2>3. 底层资产配置与费率透视</h2>
+			<p>除了近 1 年 / 3 年收益、最大回撤与波动率外，看板将管理费与托管费合并为<strong>综合费率</strong>，并可视化展示股债现金区域分布。理解底层持仓集中度与费率摩擦，往往比单纯追逐短期排名更有参考价值。</p>
+
+			<div class="back"><a href="/articles/">&larr; 返回专栏目录</a></div>
+		</article>
+	</main>
+	<footer>
+		<a href="/">返回桌面</a> · <a href="/articles/">技术专栏</a> · <a href="/about.html">关于本站</a> · <a href="/privacy.html">隐私政策</a>
+	</footer>
+</body>
+</html>

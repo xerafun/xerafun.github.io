@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>全球宏观流动性与实际利率分析框架 | XeraFun</title>
+	<meta name="description" content="拆解美联储净流动性（WALCL - TGA - RRP）、10 年期 TIPS 实际利率与美元指数 DXY 如何共同塑造全球大类资产的资金流向。" />
+	<link rel="canonical" href="https://xerafun.com/articles/global-liquidity-framework.html" />
+	<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+	<style>
+		:root { --bg:#f5f5f7; --surface:#ffffff; --text:#1d1d1f; --muted:#6e6e73; --border:rgba(0,0,0,0.08); --accent:#0066cc; --code-bg:rgba(0,0,0,0.05); }
+		@media (prefers-color-scheme: dark) { :root { --bg:#111114; --surface:#1c1c20; --text:#f5f5f7; --muted:#a1a1a6; --border:rgba(255,255,255,0.1); --accent:#4da3ff; --code-bg:rgba(255,255,255,0.08); } }
+		* { box-sizing: border-box; }
+		body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; line-height:1.8; }
+		header { border-bottom:1px solid var(--border); background:var(--surface); }
+		.nav { max-width:880px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+		.brand { font-weight:700; font-size:17px; color:var(--text); text-decoration:none; }
+		.nav-links { display:flex; flex-wrap:wrap; gap:16px; font-size:14px; }
+		.nav-links a { color:var(--muted); text-decoration:none; }
+		.nav-links a:hover { color:var(--text); }
+		main { max-width:880px; margin:32px auto; padding:0 20px; }
+		.card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px 28px; }
+		h1 { margin:0 0 10px; font-size:26px; line-height:1.35; letter-spacing:-0.02em; }
+		.meta { color:var(--muted); font-size:13px; margin-bottom:24px; }
+		h2 { font-size:18px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+		p, li { font-size:15px; }
+		code { background:var(--code-bg); padding:2px 6px; border-radius:5px; font-size:13px; }
+		a { color:var(--accent); }
+		ul { padding-left:20px; }
+		li { margin-bottom:8px; }
+		.back { margin-top:28px; padding-top:18px; border-top:1px solid var(--border); font-size:14px; }
+		footer { max-width:880px; margin:28px auto 48px; padding:0 20px; text-align:center; font-size:13px; color:var(--muted); }
+		footer a { color:var(--muted); text-decoration:none; margin:0 8px; }
+	</style>
+</head>
+<body>
+	<header>
+		<nav class="nav">
+			<a href="/" class="brand">XeraFun</a>
+			<div class="nav-links">
+				<a href="/">WebOS 桌面</a>
+				<a href="/articles/">技术专栏</a>
+				<a href="/about.html">关于</a>
+				<a href="/privacy.html">隐私政策</a>
+				<a href="https://data.xerafun.com/" target="_blank" rel="noopener noreferrer">X-Data 终端</a>
+			</div>
+		</nav>
+	</header>
+	<main>
+		<article class="card">
+			<h1>全球宏观流动性与实际利率分析框架：从 DXY、TIPS 到资产轮动</h1>
+			<div class="meta">分类：宏观周期 · 发布于 2026-12-10 · 关联模块：<a href="https://data.xerafun.com/" target="_blank" rel="noopener noreferrer">X-Data Global</a></div>
+
+			<p>在观察美股、黄金、长久期美债与新兴市场资产的同向或背离波动时，单纯盯住涨跌幅往往容易迷失在日内噪音中。X-Data 的 Global 看板将观察视角收敛到三个底层变量：<strong>美元指数（DXY）</strong>、<strong>10 年期 TIPS 实际利率</strong>以及<strong>美联储净流动性（Net Liquidity）</strong>。</p>
+
+			<h2>1. 美联储净流动性：美元“活水”的供给总量</h2>
+			<p>市场常把央行资产负债表规模（<code>WALCL</code>）直接等同于流动性，但这忽略了财政部账户与隔夜逆回购对准备金的抽水效应。工程上更贴近银行体系可用准备金的近似公式为：</p>
+			<p><code>Net Liquidity = WALCL - TGA - ON_RRP</code></p>
+			<ul>
+				<li><strong>WALCL（美联储总资产）</strong>：代表基础货币投放的扩张或缩表斜率。</li>
+				<li><strong>TGA（美国财政部一般账户）</strong>：财政部发债吸金但不立即支出时，TGA 上升，相当于从商业银行体系抽走美元流动性。</li>
+				<li><strong>ON RRP（隔夜逆回购）</strong>：货币基金停泊在美联储的闲置资金；当 ON RRP 下降并回流市场承接短债时，实际上起到了对冲缩表的缓冲作用。</li>
+			</ul>
+
+			<h2>2. 10Y TIPS 实际利率：风险资产的贴现率真锚</h2>
+			<p>名义美债收益率包含了通胀预期，而 <strong>10 年期 TIPS（通胀保值债券）收益率</strong>剔除了预期通胀，直接反映无风险资金的真实资金成本。当 TIPS 实际利率处于高位（例如高于 2.0%）并继续上行时，高估值成长股和无息资产（如黄金）的贴现率压力会显著抬升；反之，当实际利率筑顶回落时，久期敏感型资产往往迎来估值修复。</p>
+
+			<h2>3. 四类代表资产的归一化对比口径</h2>
+			<p>为了把不同量纲的资产放在同一张图上观察“资金风向”，X-Data 在 5 日、20 日与 60 日三个窗口内采用<strong>区间起点归一化累计收益率</strong>，同时对照四类代表标的：</p>
+			<ul>
+				<li><strong>标普 500（SPX）</strong>：代表全球风险偏好与权益资产吸金能力；</li>
+				<li><strong>现货黄金（XAU）</strong>：兼具抗通胀、避险与信用对冲属性；</li>
+				<li><strong>20 年期美债（TLT 口径）</strong>：反映长久期利率债的防御与降息预期定价；</li>
+				<li><strong>美元指数（DXY）</strong>：代表高息美元现金的相对强弱与全球流动性虹吸效应。</li>
+			</ul>
+			<p>当 DXY 走强而股、债、金同步承压时，往往意味着系统处于紧缩与去杠杆状态；当股、金同涨而 DXY 回落时，则更接近风险偏好扩张（Risk-On）周期。以上框架旨在辅助理解宏观资金面结构，不构成任何具体投资建议。</p>
+
+			<div class="back"><a href="/articles/">&larr; 返回专栏目录</a></div>
+		</article>
+	</main>
+	<footer>
+		<a href="/">返回桌面</a> · <a href="/articles/">技术专栏</a> · <a href="/about.html">关于本站</a> · <a href="/privacy.html">隐私政策</a>
+	</footer>
+</body>
+</html>
