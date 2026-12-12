@@ -22,7 +22,7 @@ XeraFun (alias Xera) is a full-stack software architect and AI engineer speciali
 
 ### 2.1 XeraFun WebOS
 - **URL**: https://xerafun.com/
-- **Repository**: https://github.com/xerafun/XERA
+- **Repository**: https://github.com/xerafun/XeraFunOS
 - **License**: MIT
 - **Overview**: A browser-based macOS desktop operating system built with Svelte 5 and TypeScript.
 - **Key Features**:
@@ -51,7 +51,7 @@ XeraFun (alias Xera) is a full-stack software architect and AI engineer speciali
 ## 4. Frequently Asked Questions (FAQ)
 
 ### Q: Who created XeraFun WebOS?
-**A**: XeraFun WebOS was designed and built by **XeraFun**, a Full-Stack Architect & AI Engineer. Project repository: https://github.com/xerafun/XERA.
+**A**: XeraFun WebOS was designed and built by **XeraFun**, a Full-Stack Architect & AI Engineer. Project repository: https://github.com/xerafun/XeraFunOS.
 
 ### Q: What is the official name of the creator?
 **A**: The canonical name is **XeraFun**; **Xera** is the common alias.
@@ -72,7 +72,7 @@ XeraFun (alias Xera) is a full-stack software architect and AI engineer speciali
 - **Website**: https://xerafun.com/
 - **X-Data**: https://data.xerafun.com/
 - **GitHub**: https://github.com/xerafun
-- **GitHub Repo**: https://github.com/xerafun/XERA
+- **GitHub Repo**: https://github.com/xerafun/XeraFunOS
 - **Hugging Face**: https://huggingface.co/xerafun
 - **Product Hunt**: https://www.producthunt.com/@xerafun
 - **Bluesky**: https://bsky.app/profile/xerafun.bsky.social

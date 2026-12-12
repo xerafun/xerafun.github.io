@@ -7,6 +7,26 @@
 	<meta name="description" content="分享 XeraFun WebOS 在 Svelte 5 Runes 状态管理、PWA 离线预缓存、桌面金融小组件与移动端自适应中的工程设计。" />
 	<link rel="canonical" href="https://xerafun.com/articles/svelte5-webos-architecture.html" />
 	<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="XeraFun" />
+	<meta property="og:title" content="基于 Svelte 5 Runes 与 TypeScript 构建 WebOS 桌面系统的工程实践 | XeraFun" />
+	<meta property="og:description" content="分享 XeraFun WebOS 在 Svelte 5 Runes 状态管理、PWA 离线预缓存、桌面金融小组件与移动端自适应中的工程设计。" />
+	<meta property="og:url" content="https://xerafun.com/articles/svelte5-webos-architecture.html" />
+	<meta property="og:image" content="https://xerafun.com/og-image.jpg" />
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"headline": "基于 Svelte 5 Runes 与 TypeScript 构建 WebOS 桌面系统的工程实践",
+		"description": "分享 XeraFun WebOS 在 Svelte 5 Runes 状态管理、PWA 离线预缓存、桌面金融小组件与移动端自适应中的工程设计。",
+		"datePublished": "2026-12-06",
+		"dateModified": "2026-12-06",
+		"inLanguage": "zh-CN",
+		"author": { "@type": "Person", "name": "XeraFun", "url": "https://xerafun.com/" },
+		"publisher": { "@type": "Person", "name": "XeraFun", "url": "https://xerafun.com/" },
+		"mainEntityOfPage": "https://xerafun.com/articles/svelte5-webos-architecture.html"
+	}
+	</script>
 	<style>
 		:root { --bg:#f5f5f7; --surface:#ffffff; --text:#1d1d1f; --muted:#6e6e73; --border:rgba(0,0,0,0.08); --accent:#0066cc; --code-bg:rgba(0,0,0,0.05); }
 		@media (prefers-color-scheme: dark) { :root { --bg:#111114; --surface:#1c1c20; --text:#f5f5f7; --muted:#a1a1a6; --border:rgba(255,255,255,0.1); --accent:#4da3ff; --code-bg:rgba(255,255,255,0.08); } }
@@ -54,7 +74,7 @@
 			<p><strong>XeraFun WebOS</strong> 是一个运行在浏览器中的 macOS 风格个人工作台，基于 Svelte 5、TypeScript 与 Vite 8 构建。与传统文档型个人博客不同，桌面级 Web 应用需要同时处理多窗口状态、拖拽边界、PWA 缓存更新与移动端手势适配。</p>
 
 			<h2>1. 使用 Svelte 5 Runes 统一桌面状态树</h2>
-			<p>相比早期依赖全局 Store 订阅的模式，Svelte 5 的 <code>$state</code> 与 <code>$derived</code>（Runes）允许我们在 <code>.svelte.ts</code> 模块中直接组织响应式状态。例如窗口打开/最小化、Z-Index 层级置顶、主题（浅色/深色）与壁纸切换都收敛在独立的状态模块中，跨组件读写时无需额外样板代码。</p>
+			<p>相比早期依赖全局 Store 订阅的模式，Svelte 5 的 <code>$state</code> 与 <code>$derived</code>（Runes）允许我们在 <code>.svelte.ts</code> 模块中直接组织响应式状态。例如窗口打开/最小化、Z-Index 层级置顶、窗口外观与壁纸切换都收敛在独立的状态模块中，跨组件读写时无需额外样板代码。</p>
 
 			<h2>2. PWA 缓存策略与静态资源治理</h2>
 			<p>为了保证二次打开接近原生应用的加载速度，项目通过 <code>vite-plugin-pwa</code> 与 <code>Serwist</code> 对指纹化的 JS/CSS 产物做预缓存，并对图标、壁纸等图片资源配置 <code>CacheFirst</code> 策略；同时在 <code>_headers</code> 中严格区分带哈希的 <code>/assets/*</code> 与入口文件 <code>index.html</code>、<code>sw.js</code>，确保每次发布后浏览器能够及时感知新版本。</p>
