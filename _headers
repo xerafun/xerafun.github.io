@@ -41,6 +41,9 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=43200
 /robots.txt
   Cache-Control: public, max-age=86400, stale-while-revalidate=43200
+/ads.txt
+  Cache-Control: public, max-age=86400, stale-while-revalidate=43200
+  Content-Type: text/plain; charset=utf-8
 /sitemap.xml
   Cache-Control: public, max-age=86400, stale-while-revalidate=43200
 /llms.txt
