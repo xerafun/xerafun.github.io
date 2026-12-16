@@ -1,255 +1,28 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<!-- Google tag (gtag.js / GTM) -->
-		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M8KTXBWC"></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
-		</script>
-		<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261116" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261116" />
-		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261116" />
-		<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=20261116" />
-		<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=20261116" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-		<title>XeraFun — macOS Web Desktop & Portfolio</title>
-		<meta name="description" content="XeraFun WebOS is an authentic macOS web desktop built with Svelte 5 and TypeScript, showcasing full-stack architecture, interactive tools, and AI systems." />
-		<meta name="author" content="XeraFun" />
-		<meta name="creator" content="XeraFun" />
-		<meta name="publisher" content="XeraFun" />
-		<meta name="keywords" content="XeraFun, XeraFun WebOS, WebOS, Svelte 5, TypeScript, Web Desktop, Portfolio, Full-Stack Architecture, AI Systems" />
-		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-
-		<!-- Search Engine Verification -->
-		<meta name="baidu-site-verification" content="codeva-05tr7VGb3p" />
-
-		<!-- PWA & Mobile Web Capabilities -->
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261116" sizes="180x180" />
-		<link rel="apple-touch-icon" href="/icon-192.png?v=20261116" sizes="192x192" />
-		<meta name="theme-color" content="#ffffff" />
-		<meta name="apple-mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-		<meta name="apple-mobile-web-app-title" content="XeraFun" />
-		<meta name="mobile-web-app-capable" content="yes" />
-
-		<!-- Canonical & Structured References -->
-		<link rel="canonical" href="https://xerafun.com/" />
-		<link rel="sitemap" type="application/xml" href="https://xerafun.com/sitemap.xml" title="Sitemap" />
-		<link rel="alternate" type="text/plain" href="https://xerafun.com/llms.txt" title="LLM Context for AI Systems" />
-		<link rel="dns-prefetch" href="https://terminal.xerafun.com" />
-
-		<!-- Critical Visual Preloads for Instant Lock Screen & Wallpaper -->
-		<link
-			rel="preload"
-			as="image"
-			type="image/webp"
-			href="/wallpapers/phone-diagonal-gojo-sukuna.webp"
-			media="(max-width: 767px)"
-			fetchpriority="high"
-		/>
-		<link
-			rel="preload"
-			as="image"
-			type="image/webp"
-			href="/wallpapers/collage-tablet-diagonal.webp"
-			media="(min-width: 768px) and (max-width: 1024px), (min-width: 768px) and (max-aspect-ratio: 1.35/1)"
-			fetchpriority="high"
-		/>
-		<link
-			rel="preload"
-			as="image"
-			type="image/webp"
-			href="/wallpapers/collage-2k-thin12.webp"
-			imagesrcset="/wallpapers/collage-2k-thin12.webp 2560w, /wallpapers/collage-4k-thin12.webp 3840w"
-			imagesizes="100vw"
-			media="(min-width: 1025px) and (min-aspect-ratio: 136/100)"
-			fetchpriority="high"
-		/>
-		<link rel="preload" as="image" type="image/webp" href="/avatar.webp" fetchpriority="high" />
-
-		<!-- Open Graph / Social Media Meta -->
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://xerafun.com/" />
-		<meta property="og:site_name" content="XeraFun" />
-		<meta property="og:title" content="XeraFun — macOS Web Desktop & Portfolio" />
-		<meta property="og:description" content="XeraFun WebOS is an authentic macOS web desktop built with Svelte 5 and TypeScript, showcasing full-stack architecture, interactive tools, and AI systems." />
-		<meta property="og:image" content="https://xerafun.com/og-image.jpg" />
-		<meta property="og:image:secure_url" content="https://xerafun.com/og-image.jpg" />
-		<meta property="og:image:type" content="image/jpeg" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="XeraFun WebOS" />
-		<meta property="og:locale" content="en_US" />
-
-		<!-- Twitter / X Cards -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:site" content="@xerafun" />
-		<meta name="twitter:creator" content="@xerafun" />
-		<meta name="twitter:url" content="https://xerafun.com/" />
-		<meta name="twitter:title" content="XeraFun — macOS Web Desktop & Portfolio" />
-		<meta name="twitter:description" content="XeraFun WebOS is an authentic macOS web desktop built with Svelte 5 and TypeScript, showcasing full-stack architecture, interactive tools, and AI systems." />
-		<meta name="twitter:image" content="https://xerafun.com/og-image.jpg" />
-		<meta name="twitter:image:alt" content="XeraFun macOS Web Desktop" />
-
-		<!-- Schema.org Multi-Entity Graph (JSON-LD) for SEO & GEO -->
-		<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@graph": [
-				{
-					"@type": "Person",
-					"@id": "https://xerafun.com/#person",
-					"name": "XeraFun",
-					"alternateName": ["Xera"],
-					"jobTitle": "Full-Stack Architect & AI Engineer",
-					"url": "https://xerafun.com/",
-					"image": "https://xerafun.com/avatar.png",
-					"description": "Full-Stack Architect & AI Engineer. Creator of XeraFun WebOS.",
-					"sameAs": [
-						"https://github.com/xerafun",
-						"https://huggingface.co/xerafun",
-						"https://x.com/xerafun",
-						"https://www.producthunt.com/@xerafun",
-						"https://bsky.app/profile/xerafun.bsky.social",
-						"https://www.linkedin.com/in/xerafun/",
-						"https://www.npmjs.com/~xerafun",
-						"https://dev.to/xerafun",
-						"https://www.figma.com/@xerafun",
-						"https://dribbble.com/xerafun",
-						"https://www.reddit.com/user/xerafun",
-						"https://t.me/xerafun",
-						"https://www.youtube.com/@xerafun",
-						"https://www.tiktok.com/@xerafun",
-						"https://www.instagram.com/xerafun",
-						"https://www.zhihu.com/people/xerafun"
-					],
-					"knowsAbout": [
-						"Web Operating Systems",
-						"Svelte 5",
-						"TypeScript",
-						"Generative AI Systems",
-						"Full-Stack Architecture",
-						"Financial Market Terminals",
-						"Progressive Web Apps"
-					]
-				},
-				{
-					"@type": "WebSite",
-					"@id": "https://xerafun.com/#website",
-					"url": "https://xerafun.com/",
-					"name": "XeraFun",
-					"alternateName": ["XeraFun WebOS", "Xera"],
-					"description": "Official website of XeraFun, featuring XeraFun WebOS.",
-					"inLanguage": ["en"],
-					"author": { "@id": "https://xerafun.com/#person" },
-					"publisher": { "@id": "https://xerafun.com/#person" }
-				},
-				{
-					"@type": "WebApplication",
-					"@id": "https://xerafun.com/#webapp",
-					"name": "XeraFun WebOS",
-					"alternateName": ["XeraFun", "Xera"],
-					"url": "https://xerafun.com/",
-					"applicationCategory": "UtilitiesApplication",
-					"operatingSystem": "Web Browser, macOS, iPadOS, iOS, Windows, Linux, Android",
-					"browserRequirements": "Requires modern web browser with HTML5 and JavaScript support",
-					"author": { "@id": "https://xerafun.com/#person" },
-					"offers": {
-						"@type": "Offer",
-						"price": "0",
-						"priceCurrency": "USD"
-					},
-					"description": "Authentic macOS web desktop built with Svelte 5 and TypeScript, showcasing full-stack architecture, interactive tools, and AI systems."
-				}
-			]
-		}
-		</script>
-
-		<style>
-			html,
-			body {
-				height: 100%;
-				margin: 0;
-				background-color: #121216;
-			}
-		</style>
-		<script type="module" crossorigin src="/assets/index-BgdkP-ft.js"></script>
-		<link rel="stylesheet" crossorigin href="/assets/index-CXAFrHws.css">
-		<link rel="prefetch" href="/assets/AboutXeraFun-DsTiHqMc.js">
-		<link rel="prefetch" href="/assets/Calculator-rYGmbRDj.js">
-		<link rel="prefetch" href="/assets/Calendar-DfosO_hi.js">
-		<link rel="prefetch" href="/assets/MessagesApp-Ck174z23.js">
-		<link rel="prefetch" href="/assets/MusicApp-CO54T2m5.js">
-		<link rel="prefetch" href="/assets/SettingsApp-BuXRWwqC.js">
-		<link rel="prefetch" href="/assets/Terminal-CXLongy6.js">
-		<link rel="prefetch" href="/assets/AboutXeraFun-Ced_Hujs.css">
-		<link rel="prefetch" href="/assets/Calculator-DuxANnYu.css">
-		<link rel="prefetch" href="/assets/Calendar-DD0qB8uc.css">
-		<link rel="prefetch" href="/assets/MessagesApp-bcvYwgq4.css">
-		<link rel="prefetch" href="/assets/MusicApp-BirztNtN.css">
-		<link rel="prefetch" href="/assets/SettingsApp-BXuEX_5Y.css">
-		<link rel="prefetch" href="/assets/Terminal-BULjZL0G.css">
-		<link rel="prefetch" href="/assets/inter-latin-300-normal-BVlfKGgI.woff2">
-		<link rel="prefetch" href="/assets/inter-latin-400-normal-C38fXH4l.woff2">
-		<link rel="prefetch" href="/assets/inter-latin-500-normal-Cerq10X2.woff2">
-		<link rel="prefetch" href="/assets/inter-latin-600-normal-LgqL8muc.woff2">
-		<link rel="prefetch" href="/assets/latin-300-DA5tVIo3.css">
-		<link rel="prefetch" href="/assets/latin-400-C0zgGkRT.css">
-		<link rel="prefetch" href="/assets/latin-500-h8JQpI5K.css">
-		<link rel="prefetch" href="/assets/latin-600-CdrG3pJc.css">
-	<link rel="manifest" href="/manifest.webmanifest"></head>
-	<body>
-		<div id="root">
-			<!-- Semantic Content for Search Crawlers & AI Scrapers (Rendered only when JS is disabled / non-JS scrapers) -->
-			<noscript>
-				<main id="seo-fallback">
-					<header>
-						<h1>XeraFun — macOS Web Desktop & Portfolio</h1>
-						<p>Full-Stack Architect &amp; AI Engineer</p>
-					</header>
-					<section>
-						<h2>About</h2>
-						<p>XeraFun (alias Xera) is a full-stack software architect and AI engineer specializing in web operating systems, high-performance web applications, and generative AI integrations.</p>
-					</section>
-					<section>
-						<h2>Flagship Projects</h2>
-						<ul>
-							<li><strong>XeraFun WebOS</strong>: macOS web desktop operating system built with Svelte 5 and TypeScript. Experience the desktop at <a href="https://xerafun.com/">xerafun.com</a>.</li>
-							<li><strong>X-Data Terminal</strong>: Real-time financial market analytics dashboard at <a href="https://data.xerafun.com/">data.xerafun.com</a>.</li>
-							<li><strong>Open Source</strong>: Software engineering projects and developer tools at <a href="https://github.com/xerafun">github.com/xerafun</a>.</li>
-						</ul>
-					</section>
-					<section>
-						<h2>Verified Profiles &amp; Links</h2>
-						<ul>
-							<li>Official Portal: <a href="https://xerafun.com/">xerafun.com</a></li>
-							<li>Articles &amp; Research: <a href="https://xerafun.com/articles/">xerafun.com/articles/</a></li>
-							<li>About: <a href="https://xerafun.com/about.html">xerafun.com/about.html</a></li>
-							<li>Privacy Policy: <a href="https://xerafun.com/privacy.html">xerafun.com/privacy.html</a></li>
-							<li>Financial Terminal: <a href="https://data.xerafun.com/">data.xerafun.com</a></li>
-							<li>GitHub: <a href="https://github.com/xerafun">github.com/xerafun</a></li>
-							<li>Hugging Face: <a href="https://huggingface.co/xerafun">huggingface.co/xerafun</a></li>
-							<li>Product Hunt: <a href="https://www.producthunt.com/@xerafun">producthunt.com/@xerafun</a></li>
-							<li>Bluesky: <a href="https://bsky.app/profile/xerafun.bsky.social">bsky.app/profile/xerafun.bsky.social</a></li>
-							<li>LinkedIn: <a href="https://www.linkedin.com/in/xerafun/">linkedin.com/in/xerafun/</a></li>
-							<li>npm: <a href="https://www.npmjs.com/~xerafun">npmjs.com/~xerafun</a></li>
-							<li>Dev.to: <a href="https://dev.to/xerafun">dev.to/xerafun</a></li>
-							<li>Figma: <a href="https://www.figma.com/@xerafun">figma.com/@xerafun</a></li>
-							<li>Dribbble: <a href="https://dribbble.com/xerafun">dribbble.com/xerafun</a></li>
-							<li>Reddit: <a href="https://www.reddit.com/user/xerafun">reddit.com/user/xerafun</a></li>
-							<li>Telegram: <a href="https://t.me/xerafun">t.me/xerafun</a></li>
-							<li>X (Twitter): <a href="https://x.com/xerafun">x.com/xerafun</a></li>
-							<li>YouTube: <a href="https://www.youtube.com/@xerafun">youtube.com/@xerafun</a></li>
-							<li>Zhihu: <a href="https://www.zhihu.com/people/xerafun">zhihu.com/people/xerafun</a></li>
-							<li>Email: <a href="mailto:hi@xerafun.com">hi@xerafun.com</a></li>
-						</ul>
-					</section>
-				</main>
-			</noscript>
-		</div>
-	</body>
+<head>
+  <meta charset="utf-8" />
+  <title>Redirecting to XeraFun (xerafun.com)</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://xerafun.com/" />
+  <meta http-equiv="refresh" content="0; url=https://xerafun.com/" />
+  <script>
+    window.location.replace('https://xerafun.com' + window.location.pathname + window.location.search + window.location.hash);
+  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #121216;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+    a { color: #4da3ff; }
+  </style>
+</head>
+<body>
+  <p>Moved permanently to <a href="https://xerafun.com/">https://xerafun.com/</a>.</p>
+</body>
 </html>
